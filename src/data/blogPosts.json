@@ -1,5 +1,42 @@
 [
   {
+    "id": 43,
+    "title": "OpenAI Limits, GPT\u20116.2 Astra, Nvidia Governance, Superintelligence Alarm, California AI Data Centers",
+    "date": "2026-11-24",
+    "summary": "This week OpenAI\u2019s chief scientist outlined hard caps on model scaling, the company rolled out GPT\u20116.2 Astra with stronger document and web\u2011code abilities, a cybersecurity analyst warned Nvidia after Jensen Huang\u2019s reinstatement, Meta\u2019s AI chief sounded an alarm over superintelligence following a Claude Riemann claim, and California universities announced private AI data centers to rival ChatGPT.",
+    "content": "## Weekly Overview\n\nThe AI landscape shifted dramatically: OpenAI announced policy constraints, unveiled a more template\u2011aware model, and industry leaders from Nvidia to California\u2019s academia voiced strategic concerns. Each development reshapes competitive dynamics and safety conversations.\n\n## OpenAI Chief Scientist Proposes Limits on Future Model Scaling\n\nJakub Pachocki published a blog on Nov\u202f22 proposing explicit caps on the size and compute budget of upcoming models. He argues that unrestricted scaling risks misalignment and resource waste.\n\nThe proposal contrasts with OpenAI\u2019s historic emphasis on ever\u2011larger architectures, marking a rare internal shift toward pre\u2011emptive governance rather than post\u2011deployment mitigation.\n\n**Key Takeaways:**\n\n- Author: Jakub\u202fPachocki, OpenAI chief scientist\n- Publication date: November\u202f22,\u202f2026\n- Core recommendation: hard limits on model size and compute\n\n**Why It Matters:**\n\nOpenAI\u2019s roadmap will likely pause or redesign projects that exceed the newly suggested caps, giving competitors like Anthropic and Google DeepMind a window to capture market share with less\u2011scaled but more responsibly engineered offerings.\n\n## OpenAI Releases GPT\u20116.2 Astra, a Template\u2011Focused LLM\n\nOpenAI launched GPT\u20116.2 Astra, a model tuned to generate slides, spreadsheets, and documents that adhere closely to user\u2011provided templates while sounding less synthetic.\n\nBeyond office\u2011automation, Astra shows measurable gains in website\u2011related code generation, positioning it ahead of prior GPT\u20116 releases that struggled with structured output.\n\n**Key Takeaways:**\n\n- Model name: GPT\u20116.2\u202fAstra\n- Improved domains: slide, spreadsheet, document creation\n- New strength: website coding assistance\n\n**Why It Matters:**\n\nEnterprises that rely on rapid report generation can replace manual tooling with Astra, reducing licensing costs for third\u2011party office\u2011automation suites and prompting rivals to accelerate similar fine\u2011tuning pipelines.\n\n## Cybersecurity Veteran Warns Nvidia Against Repeating Governance Mistakes\n\nSecurity analyst Morgan Wright warned that Nvidia must avoid a repeat of past vulnerabilities after Jensen\u202fHuang\u2019s reinstatement as president was announced.\n\nWright highlighted that the market\u2019s confidence in Nvidia\u2019s hardware stack could erode if governance lapses recur, especially as the firm expands AI\u2011accelerator deployments.\n\n**Key Takeaways:**\n\n- Speaker: Morgan\u202fWright, cybersecurity expert\n- Event: Jensen\u202fHuang reinstated as Nvidia president\n- Concern: potential repeat of security incidents\n\n**Why It Matters:**\n\nCloud providers and data\u2011center operators that depend on Nvidia GPUs may reconsider procurement timelines, prompting Nvidia to tighten internal security audits to preserve its hardware leadership.\n\n## Meta AI Chief Issues Superintelligence Alarm After Claude Riemann Claim\n\nMeta\u2019s AI chief issued a stark warning about superintelligent systems after an Anthropic employee claimed Claude solved the Riemann hypothesis.\n\nThe claim, though unverified, sparked debate over whether emergent reasoning in foundation models could outpace human verification, raising red\u2011team urgency.\n\n**Key Takeaways:**\n\n- Speaker: Meta AI chief (unnamed in snippet)\n- Trigger: Anthropic employee\u2019s Claude Riemann hypothesis claim\n- Tone: dire warning about superintelligence impact\n\n**Why It Matters:**\n\nMeta may accelerate its internal alignment research and lobby for stricter external oversight, while competitors could face heightened scrutiny from regulators wary of unchecked reasoning capabilities.\n\n## California Universities Deploy Private AI Data Centers to Compete with ChatGPT\n\nA coalition of California community colleges announced the construction of on\u2011premise AI data centers designed to host proprietary models that directly challenge ChatGPT\u2019s market dominance.\n\nThese facilities aim to keep training data local, reduce latency for regional users, and foster home\u2011grown AI products tailored to state education needs.\n\n**Key Takeaways:**\n\n- Initiative: California universities building AI data centers\n- Goal: rival ChatGPT with locally hosted models\n- Target audience: community\u2011college students and educators\n\n**Why It Matters:**\n\nThe move introduces a new supply of edge\u2011optimized AI services, potentially diverting a portion of enterprise API traffic from major cloud providers and prompting them to offer more localized deployment options.\n\n## Looking Ahead\n\nNext week we expect OpenAI to detail implementation steps for its scaling caps, while Nvidia\u2019s board meeting may reveal concrete security reforms. Both events will set the tempo for industry\u2011wide governance standards.",
+    "tags": [
+      "AI policy",
+      "Large language models",
+      "AI governance",
+      "AI infrastructure",
+      "AI safety"
+    ],
+    "sources": [
+      {
+        "title": "OpenAI\u2019s chief scientist has thoughts on how to limit AI development",
+        "url": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/"
+      },
+      {
+        "title": "OpenAI releases its updated GPT-6.2 Astra model",
+        "url": "https://www.theverge.com/tech/1035483/openai-releases-its-updated-gpt-6-2-astra-model"
+      },
+      {
+        "title": "Nvidia cannot let this happen again, cybersecurity expert says",
+        "url": "https://www.foxbusiness.com/video/6408767210112"
+      },
+      {
+        "title": "Meta AI chief makes dire warning over impact of superintelligence on humans",
+        "url": "https://www.newsweek.com/meta-ai-chief-makes-dire-warning-over-impact-of-superintelligence-on-humans-12758800"
+      },
+      {
+        "title": "Why California\u2019s universities are setting up their own AI data centers",
+        "url": "https://www.kpbs.org/news/science-technology/2026/11/23/why-californias-universities-are-setting-up-their-own-ai-data-centers"
+      }
+    ],
+    "link": "#"
+  },
+  {
     "id": 42,
     "title": "Frontier Model Rollouts, Anthropic\u2019s $900\u202fbn Commitment, and AI\u2011Driven Market Shifts",
     "date": "2026-11-03",
