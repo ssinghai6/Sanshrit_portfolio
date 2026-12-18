@@ -129,7 +129,9 @@ const Portfolio = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden text-zinc-400"
+              className="md:hidden p-2 -mr-2 text-zinc-400"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <Menu size={24} />
@@ -147,9 +149,19 @@ const Portfolio = () => {
             <NavLink href="#publications">Publications</NavLink>
             <NavLink href="#education">Education</NavLink>
             <NavLink href="#blog">Blog</NavLink>
-            <div className="flex space-x-4 pt-4 border-t border-white/10 w-full justify-center">
+            <div className="flex items-center gap-4 pt-4 border-t border-white/10 w-full justify-center">
               <SocialLink href="https://github.com/ssinghai6" icon={Github} />
               <SocialLink href="https://www.linkedin.com/in/singhai-sanshrit" icon={Linkedin} />
+              <SocialLink href="mailto:singhai.sanshrit@live.com" icon={Mail} />
+              <a
+                href="https://1drv.ms/b/c/a9a13d4ed9947e83/IQCLw89MMXH9RoG4RnbbZneUAXfEDA5bhZ0tnz12hVWve74?e=C4NzfS"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full text-sm text-zinc-300 border border-white/10"
+              >
+                <Download size={14} />
+                <span>Resume</span>
+              </a>
             </div>
           </div>
         )}
@@ -237,7 +249,7 @@ const Portfolio = () => {
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="rv glass-panel p-8 rounded-2xl relative overflow-hidden group">
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-primary-500"></div> GenAI & Agents
@@ -299,7 +311,7 @@ const Portfolio = () => {
                   <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
-                  <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-1">
+                  <h4 className="text-xl text-white font-medium flex flex-wrap items-baseline gap-x-2 mb-1">
                     Lead Data Scientist <a href="https://www.enru.io/" target="_blank" rel="noopener noreferrer" className="text-primary-400 hover:text-primary-300 transition-colors">@ ENRU</a>
                   </h4>
                   <p className="text-xs text-zinc-500 font-mono mb-2">Network Operations · Promoted to Lead, Feb 2026 · GenAI · Optimization · Production ML</p>
@@ -330,7 +342,7 @@ const Portfolio = () => {
                   <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
-                  <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
+                  <h4 className="text-xl text-white font-medium flex flex-wrap items-baseline gap-x-2 mb-2">
                     Graduate Research Assistant <a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="text-secondary-400 hover:text-secondary-300 transition-colors">@ Georgia Tech</a>
                   </h4>
                   <p className="text-zinc-500 mb-6 font-mono text-sm">NSF Funded Research</p>
@@ -351,7 +363,7 @@ const Portfolio = () => {
                   <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
-                  <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
+                  <h4 className="text-xl text-white font-medium flex flex-wrap items-baseline gap-x-2 mb-2">
                     Machine Learning Intern <a href="https://www.itascainternational.com/" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-zinc-200 transition-colors">@ Itasca Consulting</a>
                   </h4>
                   <ul className="list-disc leading-relaxed space-y-3 text-zinc-400 pl-4 marker:text-zinc-500">
@@ -371,7 +383,7 @@ const Portfolio = () => {
                   <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
-                  <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
+                  <h4 className="text-xl text-white font-medium flex flex-wrap items-baseline gap-x-2 mb-2">
                     Research Associate <a href="https://snu.edu.in/" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-zinc-200 transition-colors">@ Shiv Nadar University</a>
                   </h4>
                   <ul className="list-disc leading-relaxed space-y-3 text-zinc-400 pl-4 marker:text-zinc-500">
@@ -392,7 +404,7 @@ const Portfolio = () => {
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* PROJ 1 */}
             <div className="rv glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
@@ -415,7 +427,7 @@ const Portfolio = () => {
                 <li>Fast and cheap to run: <span className="text-primary-300 font-semibold">90% recall@5</span>, <span className="text-primary-300 font-semibold">~600ms</span> to first token, <span className="text-primary-300 font-semibold">sub-2s</span> end to end, and per-session cost ceilings. <span className="text-primary-300 font-semibold">1000+</span> tests and CI evals guard every change.</li>
                 <li><span className="text-white font-medium">Where it stands:</span> live at docbot.space, with Terraform written for the move from Railway to AWS (ECS Fargate, RDS).</li>
               </ul>
-              <div className="flex gap-3 text-xs font-mono text-primary-300/80">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-primary-300/80">
                 <span>Groq</span>
                 <span>Gemini</span>
                 <span>LangGraph</span>
@@ -444,7 +456,7 @@ const Portfolio = () => {
                 <li>Engineered fraud-specific features (e.g., reversal detection, multi-swipe patterns, velocity signals) and handled class imbalance with SMOTE.</li>
                 <li>Tuned decision threshold (0.4) to prioritize recall, reaching <span className="text-secondary-300 font-semibold">0.88 AUC-ROC</span>, <span className="text-secondary-300 font-semibold">90% recall</span>, <span className="text-secondary-300 font-semibold">73% precision</span>, <span className="text-secondary-300 font-semibold">81% F1</span>; deployed real-time scoring via Flask API.</li>
               </ul>
-              <div className="flex gap-3 text-xs font-mono text-secondary-300/80">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-secondary-300/80">
                 <span>XGBoost</span>
                 <span>Random Forest</span>
                 <span>SMOTE</span>
@@ -468,7 +480,7 @@ const Portfolio = () => {
                 <li>Replaced FEM simulations with deep learning models (Autoencoders, ANN) to predict stress distribution in geotechnical domains.</li>
                 <li>Achieved significant computational speedup while maintaining high prediction accuracy.</li>
               </ul>
-              <div className="flex gap-3 text-xs font-mono text-accent-300/80">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-accent-300/80">
                 <span>TensorFlow</span>
                 <span>Autoencoders</span>
                 <span>ANN</span>
@@ -491,7 +503,7 @@ const Portfolio = () => {
                 <li>Analyzed 7M+ crime records using PySpark on AWS Data Lake; performed large-scale ETL and feature engineering.</li>
                 <li>Built and deployed an XGBoost model as a Flask API to predict crime risk by ZIP code.</li>
               </ul>
-              <div className="flex gap-3 text-xs font-mono text-primary-300/80">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-primary-300/80">
                 <span>PySpark</span>
                 <span>AWS EMR</span>
                 <span>Tableau</span>
@@ -577,7 +589,7 @@ const Portfolio = () => {
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="rv glass-panel p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
               <div className="flex justify-between items-start mb-4">
                 <h4 className="text-xl font-bold text-white"><a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors">Georgia Institute of Technology</a></h4>
@@ -631,7 +643,7 @@ const Portfolio = () => {
             </button>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {blogPosts.slice(0, 2).map((post, idx) => (
               <div key={post.id} className="rv glass-panel p-0 rounded-2xl overflow-hidden group hover:scale-[1.02] transition duration-500">
                 <div className={`h-2 w-full ${idx % 2 === 0 ? 'bg-primary-500' : 'bg-secondary-500'}`}></div>

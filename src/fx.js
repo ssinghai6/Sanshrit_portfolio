@@ -55,7 +55,7 @@ export const RagViz = ({ className }) => {
     const cv = ref.current, x = cv.getContext('2d');
     let w = 0, h = 0, raf;
     const size = () => {
-      const d = window.devicePixelRatio || 1, b = cv.getBoundingClientRect();
+      const d = Math.min(2, window.devicePixelRatio || 1), b = cv.getBoundingClientRect();
       w = b.width; h = b.height; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
     };
     const ro = new ResizeObserver(size);
@@ -63,7 +63,8 @@ export const RagViz = ({ className }) => {
     const draw = (ms) => {
       const t = ms / 1000;
       x.clearRect(0, 0, w, h);
-      const Q = { x: w * 0.12, y: h * 0.5 }, A = { x: w * 0.88, y: h * 0.5 };
+      // Keep end labels inside the canvas on narrow phones.
+      const Q = { x: Math.max(w * 0.12, 36), y: h * 0.5 }, A = { x: Math.min(w * 0.88, w - 46), y: h * 0.5 };
       const S = [{ x: w * 0.5, y: h * 0.26, l: 'PDFs' }, { x: w * 0.5, y: h * 0.74, l: 'SQL' }];
       x.font = '13px Inter, sans-serif'; x.textAlign = 'center';
       S.forEach((s, i) => {

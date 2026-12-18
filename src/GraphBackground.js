@@ -17,12 +17,13 @@ const GraphBackground = () => {
     let W = 0, H = 0, L = [], pulses = [], mx = -999, my = -999, next = 0, raf;
 
     const build = () => {
-      const d = window.devicePixelRatio || 1;
+      const d = Math.min(2, window.devicePixelRatio || 1); // phones at 3x cost too much battery
       W = window.innerWidth; H = window.innerHeight;
+      const small = W < 768;
       cv.width = W * d; cv.height = H * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
       const x0 = W < 900 ? W * 0.08 : W * 0.42, x1 = W * 0.95;
-      L = SIZES.map((n, li) => Array.from({ length: n }, (_, k) => ({
+      L = SIZES.map((full) => small ? Math.ceil(full * 0.6) : full).map((n, li) => Array.from({ length: n }, (_, k) => ({
         x: x0 + (x1 - x0) * li / (SIZES.length - 1),
         by: H * 0.12 + H * 0.76 * (k + 0.5) / n,
         y: 0, z: 0.4 + li * 0.1, a: 0, ph: Math.random() * 6.28,
@@ -97,23 +98,40 @@ const GraphBackground = () => {
         }
       }));
 
-      // Fade the left side so text stays readable.
-      const g = ctx.createLinearGradient(0, 0, W * 0.62, 0);
-      g.addColorStop(0, 'rgba(18,20,23,.9)'); g.addColorStop(1, 'rgba(18,20,23,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Keep text readable: on phones the network sits under all the text, so dim
+      // it evenly; on wide screens fade only the left side.
+      if (W < 900) {
+        ctx.fillStyle = 'rgba(18,20,23,.55)';
+      } else {
+        const g = ctx.createLinearGradient(0, 0, W * 0.62, 0);
+        g.addColorStop(0, 'rgba(18,20,23,.9)'); g.addColorStop(1, 'rgba(18,20,23,0)');
+        ctx.fillStyle = g;
+      }
+      ctx.fillRect(0, 0, W, H);
 
       if (!still) raf = requestAnimationFrame(frame);
     };
 
     const move = (e) => { mx = e.clientX; my = e.clientY; };
     const leave = () => { mx = -999; my = -999; };
-    const resize = () => { build(); if (still) raf = requestAnimationFrame(frame); };
+    const lift = (e) => { if (e.pointerType !== 'mouse') leave(); }; // a finger leaves no hover point
+    // Mobile browsers fire resize when the address bar slides; rebuilding then would
+    // make the network jump mid-scroll, so only rebuild on real size changes.
+    const resize = () => {
+      if (window.innerWidth === W && Math.abs(window.innerHeight - H) < 150) return;
+      build();
+      if (still) raf = requestAnimationFrame(frame);
+    };
     build();
     raf = requestAnimationFrame(frame);
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);
+    window.addEventListener('pointerup', lift);
+    window.addEventListener('pointercancel', lift);
     return () => {
+      window.removeEventListener('pointerup', lift);
+      window.removeEventListener('pointercancel', lift);
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', move);
