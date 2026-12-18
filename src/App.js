@@ -717,19 +717,19 @@ const Portfolio = () => {
       {selectedPost && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/90 backdrop-blur-md" onClick={() => setSelectedPost(null)}></div>
-          <div className="glass-panel w-full max-w-3xl max-h-[90dvh] rounded-2xl overflow-hidden flex flex-col relative z-10 animate-slide-up bg-[#0a0a0a] border border-zinc-800/50">
-            <div className="sticky top-0 p-6 border-b border-zinc-800/50 flex justify-between items-start bg-[#0a0a0a]/95 backdrop-blur z-20">
-              <div>
-                <div className="flex gap-2 mb-3">
-                  {selectedPost.tags.map(tag => (
-                    <span key={tag} className="text-xs font-mono text-primary-400 bg-primary-500/10 px-2.5 py-1 rounded-full border border-primary-500/20">
+          <div className="glass-panel w-full max-w-3xl max-h-[90dvh] rounded-2xl overflow-hidden flex flex-col relative z-10 animate-slide-up bg-surface border border-zinc-800/50">
+            <div className="sticky top-0 p-4 md:p-6 border-b border-zinc-800/50 flex justify-between items-start gap-3 bg-surface/95 backdrop-blur z-20">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {selectedPost.tags.slice(0, 3).map(tag => (
+                    <span key={tag} className="whitespace-nowrap text-xs font-mono text-primary-400 bg-primary-500/10 px-2.5 py-1 rounded-full border border-primary-500/20">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white leading-tight max-w-xl">{selectedPost.title}</h2>
+                <h2 className="text-xl md:text-3xl font-bold text-white leading-tight max-w-xl break-words">{selectedPost.title}</h2>
                 <p className="text-sm text-zinc-500 mt-2 font-mono">
-                  {new Date(selectedPost.date).toLocaleDateString('en-US', { 
+                  {new Date(`${selectedPost.date}T00:00:00`).toLocaleDateString('en-US', { 
                     year: 'numeric', 
                     month: 'long', 
                     day: 'numeric' 
@@ -741,10 +741,10 @@ const Portfolio = () => {
               </button>
             </div>
 
-            <div className="overflow-y-auto p-6 md:p-8">
+            <div className="overflow-y-auto p-4 md:p-8">
               {/* Lead Summary */}
               {selectedPost.summary && (
-                <p className="text-xl text-zinc-200 font-light leading-relaxed mb-8 pb-6 border-b border-zinc-800">
+                <p className="text-lg md:text-xl text-zinc-200 font-light leading-relaxed mb-8 pb-6 border-b border-zinc-800">
                   {selectedPost.summary}
                 </p>
               )}
@@ -755,6 +755,7 @@ const Portfolio = () => {
                   {(() => {
                     // Split content by ## headers (sections start with \n## or at beginning)
                     const sections = selectedPost.content.split(/\n(?=## )/).filter(s => s.trim());
+                    let storyIdx = 0;
 
                     return sections.map((section, idx) => {
                       // Extract title
@@ -801,9 +802,9 @@ const Portfolio = () => {
                       // Clean up stray artifacts (like trailing # from LLM output)
                       bodyContent = bodyContent.replace(/\s*#\s*$/, '').trim();
 
-                      // Get source for this story - cycle through sources based on section index
-                      const sourceIndex = idx % (selectedPost.sources?.length || 1);
-                      const matchedSource = selectedPost.sources?.[sourceIndex] || null;
+                      // Source for this story. Overview and Looking Ahead have no takeaways
+                      // and no source of their own; counting them shifted every link by one.
+                      const matchedSource = takeaways.length > 0 ? selectedPost.sources?.[storyIdx++] || null : null;
 
                       // Skip sections that are just separators or empty
                       if (title === '---' || (!bodyContent && takeaways.length === 0)) {
@@ -811,16 +812,16 @@ const Portfolio = () => {
                       }
 
                       return (
-                        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition duration-300 hover:border-zinc-700/50 hover:bg-zinc-900/80">
+                        <div key={idx} className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-4 md:p-8 backdrop-blur-sm transition duration-300 hover:border-zinc-700/50 hover:bg-zinc-900/80">
                           {/* Story Title */}
-                          <h2 className="text-xl md:text-2xl font-semibold text-white mb-6 flex items-center gap-3">
-                            <span className="h-1.5 w-8 rounded-full bg-primary-500"></span>
+                          <h2 className="text-lg md:text-2xl font-semibold text-white mb-6 flex items-center gap-3">
+                            <span className="h-1.5 w-8 shrink-0 rounded-full bg-primary-500"></span>
                             {title}
                           </h2>
 
                           {/* Story Content */}
                           {bodyContent && (
-                            <div className="text-zinc-300 leading-relaxed text-lg mb-6 space-y-4">
+                            <div className="text-zinc-300 leading-relaxed text-base md:text-lg mb-6 space-y-4">
                               {bodyContent.split(/\n\n|\s{2,}/).map((paragraph, pIdx) => {
                                 const trimmed = paragraph.trim();
                                 if (!trimmed) return null;
@@ -890,7 +891,7 @@ const Portfolio = () => {
 
                           {/* Source Link for this story */}
                           {matchedSource && matchedSource.url && isValidUrl(matchedSource.url) && (
-                            <div className="pt-4 mt-4 border-t border-zinc-800 flex justify-between items-center">
+                            <div className="pt-4 mt-4 border-t border-zinc-800 flex flex-wrap justify-between items-center gap-3">
                               <span className="text-xs text-zinc-500">Source: {matchedSource.title || 'Article'}</span>
                               <a
                                 href={matchedSource.url}
