@@ -2,15 +2,15 @@ name: Weekly AI News Agent
 
 on:
   schedule:
-    # Runs at 09:00 UTC every Monday
-    - cron: '0 9 * * 1'
+    # Mondays 17:00 UTC = 9:00 AM PST / 10:00 AM PDT (GitHub cron is UTC-only)
+    - cron: '0 17 * * 1'
   workflow_dispatch: # Allows manual triggering
 
 jobs:
   run-agent:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       issues: write
 
     steps:
@@ -33,3 +33,30 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python agent/news_agent.py
+
+      # Auto-publish: no manual APPROVE needed. approve_post.yml still works as a manual fallback.
+      - name: Find the digest issue
+        id: issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          num=$(gh issue list --repo "${{ github.repository }}" --label ai-news-pending --state open --limit 1 --json number -q '.[0].number')
+          if [ -z "$num" ]; then echo "No pending digest issue found"; exit 1; fi
+          echo "number=$num" >> "$GITHUB_OUTPUT"
+
+      - name: Publish post
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
+        run: |
+          python agent/publish_agent.py
+
+      - name: Commit and push
+        run: |
+          git config --global user.name "AI News Agent"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/blogPosts.json
+          git diff --cached --quiet && { echo "No changes to publish"; exit 0; }
+          git commit -m "📝 Published: $(date +%Y-%m-%d) AI News Update"
+          git push
