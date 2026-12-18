@@ -10,9 +10,9 @@ module.exports = {
         // Premium Palette
         background: '#0a0a0a', // Almost black
         surface: '#171717',    // Dark grey
-        primary: colors.indigo,
-        secondary: colors.violet,
-        accent: colors.cyan,
+        primary: colors.emerald,
+        secondary: colors.amber,
+        accent: colors.sky,
       },
       fontFamily: {
         sans: ['"Outfit"', 'sans-serif'],

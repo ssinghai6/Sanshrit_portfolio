@@ -58,7 +58,7 @@ const Portfolio = () => {
       onClick={() => setMobileMenuOpen(false)}
     >
       {children}
-      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all group-hover:w-full"></span>
+      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition group-hover:w-full"></span>
     </a>
   );
 
@@ -67,7 +67,7 @@ const Portfolio = () => {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-all"
+      className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition"
     >
       <Icon size={18} />
     </a>
@@ -147,7 +147,7 @@ const Portfolio = () => {
       <main className="container mx-auto px-6 pt-32 pb-20 relative z-10">
 
         {/* Hero Section */}
-        <section id="about" className="mb-32 pt-20 min-h-[60vh] flex flex-col justify-center animate-fade-in">
+        <section id="about" className="mb-32 pt-20 min-h-[60svh] flex flex-col justify-center animate-fade-in">
           <div className="flex flex-wrap gap-2 mb-6">
             <div className="inline-block px-3 py-1 text-xs font-mono text-primary-400 bg-primary-500/10 border border-primary-500/20 rounded-full w-fit">
               Available for Opportunities
@@ -193,7 +193,7 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-32 bg-primary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-primary-500/20 transition-all duration-700"></div>
+              <div className="absolute top-0 right-0 p-32 bg-primary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-primary-500/20 transition duration-700"></div>
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-primary-500"></div> GenAI & Agents
               </h4>
@@ -207,7 +207,7 @@ const Portfolio = () => {
             </div>
 
             <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-32 bg-secondary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-secondary-500/20 transition-all duration-700"></div>
+              <div className="absolute top-0 right-0 p-32 bg-secondary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-secondary-500/20 transition duration-700"></div>
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-secondary-500"></div> Integrations & Cloud
               </h4>
@@ -221,7 +221,7 @@ const Portfolio = () => {
             </div>
 
             <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group md:col-span-2">
-              <div className="absolute top-0 right-0 p-32 bg-accent-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-accent-500/20 transition-all duration-700"></div>
+              <div className="absolute top-0 right-0 p-32 bg-accent-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-accent-500/20 transition duration-700"></div>
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-accent-500"></div> ML & Optimization
               </h4>
@@ -248,7 +248,7 @@ const Portfolio = () => {
             <div className="relative pl-8 md:pl-0 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
-                  <span className="font-mono text-sm text-zinc-500 block mb-1">Jun 2023 — Jun 2026</span>
+                  <span className="font-mono text-sm text-zinc-500 block mb-1">Jun 2023 - Jun 2026</span>
                   <span className="text-xs text-zinc-600 font-mono">Atlanta, GA</span>
                   <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-primary-500 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
                 </div>
@@ -279,7 +279,7 @@ const Portfolio = () => {
             <div className="relative pl-8 md:pl-0 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
-                  <span className="font-mono text-sm text-zinc-500 block mb-1">Aug 2022 — May 2023</span>
+                  <span className="font-mono text-sm text-zinc-500 block mb-1">Aug 2022 - May 2023</span>
                   <span className="text-xs text-zinc-600 font-mono">Atlanta, GA</span>
                   <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-secondary-500 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
                 </div>
@@ -300,7 +300,7 @@ const Portfolio = () => {
             <div className="relative pl-8 md:pl-0 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
-                  <span className="font-mono text-sm text-zinc-500 block mb-1">May 2022 — Aug 2022</span>
+                  <span className="font-mono text-sm text-zinc-500 block mb-1">May 2022 - Aug 2022</span>
                   <span className="text-xs text-zinc-600 font-mono">Minneapolis, MN</span>
                   <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-zinc-600 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
                 </div>
@@ -320,7 +320,7 @@ const Portfolio = () => {
             <div className="relative pl-8 md:pl-0 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
-                  <span className="font-mono text-sm text-zinc-500 block mb-1">Jan 2020 — May 2021</span>
+                  <span className="font-mono text-sm text-zinc-500 block mb-1">Jan 2020 - May 2021</span>
                   <span className="text-xs text-zinc-600 font-mono">India</span>
                   <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-zinc-600 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
                 </div>
@@ -348,7 +348,7 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* PROJ 1 */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition-all duration-300 group flex flex-col">
+            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-primary-500/10 rounded-lg text-primary-400">
                   <FaFileAlt size={24} />
@@ -359,7 +359,7 @@ const Portfolio = () => {
                 </div>
               </div>
               <h4 className="text-xl font-bold text-white mb-1 group-hover:text-primary-400 transition-colors">DocBot: AI Analyst for Documents & Live Databases</h4>
-              <p className="text-xs text-zinc-500 font-mono mb-4">Founder & Solo Engineer · 2026 — Present · docbot.space</p>
+              <p className="text-xs text-zinc-500 font-mono mb-4">Founder & Solo Engineer · 2026 - Present · docbot.space</p>
               <p className="text-sm text-zinc-400 mb-4">Companies keep their numbers in databases and their context in PDFs, and nobody can ask both at once. I started DocBot to fix that: one question, one answer drawn from both, every source cited, and a flag whenever the numbers disagree.</p>
               <ul className="list-disc space-y-2 text-zinc-400 flex-grow pl-4 text-sm mb-6 marker:text-primary-500">
                 <li>Built it alone, end to end: product, architecture, integrations, security and deployment on Next.js, FastAPI and PostgreSQL.</li>
@@ -381,7 +381,7 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 2 */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-secondary-500/30 transition-all duration-300 group flex flex-col">
+            <div className="glass-panel p-8 rounded-2xl hover:border-secondary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-secondary-500/10 rounded-lg text-secondary-400">
                   <GraphBackground className="w-6 h-6" />
@@ -407,7 +407,7 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 3 - ML Stress Field */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-accent-500/30 transition-all duration-300 group flex flex-col">
+            <div className="glass-panel p-8 rounded-2xl hover:border-accent-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-accent-500/10 rounded-lg text-accent-400">
                   <GraphBackground className="w-6 h-6" />
@@ -430,7 +430,7 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 4 - DVA */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition-all duration-300 group flex flex-col">
+            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-primary-500/10 rounded-lg text-primary-400">
                   <Database size={24} />
@@ -587,8 +587,8 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {blogPosts.slice(0, 2).map((post, idx) => (
-              <div key={post.id} className="glass-panel p-0 rounded-2xl overflow-hidden group hover:scale-[1.02] transition-all duration-500">
-                <div className={`h-2 w-full ${idx % 2 === 0 ? 'bg-gradient-to-r from-primary-500 to-secondary-500' : 'bg-gradient-to-r from-secondary-500 to-accent-500'}`}></div>
+              <div key={post.id} className="glass-panel p-0 rounded-2xl overflow-hidden group hover:scale-[1.02] transition duration-500">
+                <div className={`h-2 w-full ${idx % 2 === 0 ? 'bg-primary-500' : 'bg-secondary-500'}`}></div>
                 <div className="p-8">
                   <div className="flex justify-between items-start mb-4">
                     <span className="text-xs font-mono text-zinc-500 flex items-center gap-2">
@@ -611,7 +611,7 @@ const Portfolio = () => {
                   </p>
                   <button
                     onClick={() => setSelectedPost(post)}
-                    className="text-white text-sm font-medium flex items-center gap-2 hover:gap-3 transition-all"
+                    className="text-white text-sm font-medium flex items-center gap-2 hover:gap-3 transition"
                   >
                     Read Article <ChevronRight size={14} className="text-primary-500" />
                   </button>
@@ -633,7 +633,7 @@ const Portfolio = () => {
       {showAllPosts && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setShowAllPosts(false)}></div>
-          <div className="glass-panel w-full max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden flex flex-col relative z-10 bg-[#0a0a0a] border border-zinc-800/50">
+          <div className="glass-panel w-full max-w-4xl max-h-[85dvh] rounded-2xl overflow-hidden flex flex-col relative z-10 bg-[#0a0a0a] border border-zinc-800/50">
             <div className="p-6 border-b border-white/10 flex justify-between items-center bg-black/40">
               <h2 className="text-2xl font-bold text-white">Archive</h2>
               <button onClick={() => setShowAllPosts(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
@@ -644,7 +644,7 @@ const Portfolio = () => {
               {blogPosts.map((post) => (
                 <div key={post.id}
                   onClick={() => { setShowAllPosts(false); setSelectedPost(post); }}
-                  className="p-5 rounded-xl border border-white/5 bg-white/5 hover:border-primary-500/50 hover:bg-white/10 transition-all cursor-pointer group"
+                  className="p-5 rounded-xl border border-white/5 bg-white/5 hover:border-primary-500/50 hover:bg-white/10 transition cursor-pointer group"
                 >
                   <span className="text-xs font-mono text-zinc-500 mb-2 block">{post.date}</span>
                   <h4 className="font-bold text-zinc-200 group-hover:text-primary-400 transition-colors mb-2">{post.title}</h4>
@@ -659,7 +659,7 @@ const Portfolio = () => {
       {selectedPost && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/90 backdrop-blur-md" onClick={() => setSelectedPost(null)}></div>
-          <div className="glass-panel w-full max-w-3xl max-h-[90vh] rounded-2xl overflow-hidden flex flex-col relative z-10 animate-slide-up bg-[#0a0a0a] border border-zinc-800/50">
+          <div className="glass-panel w-full max-w-3xl max-h-[90dvh] rounded-2xl overflow-hidden flex flex-col relative z-10 animate-slide-up bg-[#0a0a0a] border border-zinc-800/50">
             <div className="sticky top-0 p-6 border-b border-zinc-800/50 flex justify-between items-start bg-[#0a0a0a]/95 backdrop-blur z-20">
               <div>
                 <div className="flex gap-2 mb-3">
@@ -753,10 +753,10 @@ const Portfolio = () => {
                       }
 
                       return (
-                        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-all duration-300 hover:border-zinc-700/50 hover:bg-zinc-900/80">
+                        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition duration-300 hover:border-zinc-700/50 hover:bg-zinc-900/80">
                           {/* Story Title */}
                           <h2 className="text-xl md:text-2xl font-semibold text-white mb-6 flex items-center gap-3">
-                            <span className="h-1.5 w-8 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500"></span>
+                            <span className="h-1.5 w-8 rounded-full bg-primary-500"></span>
                             {title}
                           </h2>
 
@@ -838,7 +838,7 @@ const Portfolio = () => {
                                 href={matchedSource.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-primary-400 hover:text-primary-300 bg-primary-500/10 px-4 py-2 rounded-lg border border-primary-500/20 transition-all hover:bg-primary-500/20"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-primary-400 hover:text-primary-300 bg-primary-500/10 px-4 py-2 rounded-lg border border-primary-500/20 transition hover:bg-primary-500/20"
                               >
                                 Read Full Article <ExternalLink size={14} />
                               </a>
@@ -866,7 +866,7 @@ const Portfolio = () => {
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-primary-500/30 transition-all group"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-primary-500/30 transition group"
                       >
                         <div className="w-8 h-8 rounded-full bg-primary-500/10 flex items-center justify-center text-primary-400 group-hover:scale-110 transition-transform flex-shrink-0">
                           <ExternalLink size={14} />
@@ -958,7 +958,7 @@ const Portfolio = () => {
                   <button
                     type="submit"
                     disabled={formStatus.submitting}
-                    className="w-full py-3 bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-primary-500 text-zinc-950 font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {formStatus.submitting ? (
                       <>
