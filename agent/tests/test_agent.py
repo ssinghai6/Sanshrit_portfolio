@@ -251,3 +251,17 @@ class TestEdgeCases:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+class TestRelevanceFilter:
+    """Relevance filter keeps AI/ML engineering news and drops off-topic headlines."""
+
+    def test_filters(self):
+        from news_agent import is_ai_relevant
+        ok = "https://techcrunch.com/x"
+        assert is_ai_relevant("OpenAI ships new GPT model for agents", "", ok)
+        assert is_ai_relevant("Hugging Face releases open-weights LLM", "", ok)
+        # "ai" inside "chair"/"said" must not count as an AI mention
+        assert not is_ai_relevant("Republican chair of elections board steps down", "he said", ok)
+        assert not is_ai_relevant("AI stocks rally as Nasdaq hits record", "", ok)
+        assert not is_ai_relevant("New AI model launched", "", "https://www.newsmax.com/x")

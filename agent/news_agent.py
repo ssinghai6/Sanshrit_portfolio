@@ -9,6 +9,7 @@ This agent:
 
 import os
 import json
+import re
 import datetime
 import requests
 from typing import TypedDict, List, Optional
@@ -32,13 +33,24 @@ SERPER_API_KEY = os.getenv("SERPER_API_KEY")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ssinghai6/personal_website_portfolio")
 
-# AI/ML keywords for filtering relevant news
+# AI/ML keywords for filtering relevant news. Matched as whole words: plain substring
+# matching let "ai" hit words like "chair" and "said", which let unrelated news through.
 AI_KEYWORDS = [
-    'ai', 'artificial intelligence', 'machine learning', 'ml', 'llm', 
-    'gpt', 'gemini', 'claude', 'neural', 'deep learning', 'openai', 
-    'anthropic', 'model', 'transformer', 'chatbot', 'nlp', 'computer vision',
-    'generative', 'diffusion', 'robotics', 'automation', 'data science'
+    'ai', 'artificial intelligence', 'machine learning', 'ml', 'llm', 'llms',
+    'gpt', 'gemini', 'claude', 'neural', 'deep learning', 'openai',
+    'anthropic', 'transformer', 'chatbot', 'nlp', 'computer vision',
+    'generative', 'diffusion', 'data science', 'agent', 'agents', 'rag',
+    'hugging face', 'mistral', 'llama', 'deepmind', 'inference', 'fine-tuning',
 ]
+_AI_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in AI_KEYWORDS) + r")\b")
+
+# Headlines about markets, elections or gadgets-as-entertainment are off-topic for an
+# AI/ML engineering blog even when they mention AI.
+OFF_TOPIC_RE = re.compile(
+    r"\b(stocks?|shares|nasdaq|dow jones|s&p|earnings|investors?|rally|wall street|"
+    r"interest[- ]rates?|crypto|bitcoin|elections?|senators?|republicans?|democrats?|"
+    r"campaign|stock market|price target|analyst upgrades?|buy rating)\b"
+)
 
 # ============================================================================
 # SOURCE QUALITY RANKING SYSTEM
@@ -174,6 +186,12 @@ EXCLUDED_DOMAINS = [
     "tomsguide.com",
     "digitaltrends.com",  # Often reviews/affiliate
     
+    # Weak or off-topic sources that slipped into past posts
+    "newsmax.com", "foxbusiness.com", "gamespot.com", "://note.com", "github.com",
+    "247wallst.com", "seekingalpha.com", "money.usnews.com", "thedrive.com",
+    "startupfortune.com", "letsdatascience.com", "analyticsinsight.net", "windowsreport.com",
+    "newsweek.com", "newsobserver.com", "baltimoresun.com", "orlandosentinel.com",
+
     # AI-specific but low quality
     "aitrends.com",
     "aiformankind.com",
@@ -520,12 +538,11 @@ def is_ai_relevant(title: str, snippet: str, link: str) -> bool:
         if excluded in link_lower:
             return False
     
-    # Check for AI keywords in title or snippet
-    for keyword in AI_KEYWORDS:
-        if keyword in text:
-            return True
-    
-    return False
+    if OFF_TOPIC_RE.search(title.lower()):
+        return False
+
+    # The headline itself must be about AI; a passing mention in the snippet is not enough.
+    return bool(_AI_RE.search(title.lower()))
 
 
 def get_best_link(news_items: list, preferred_tiers: list = None) -> str:
@@ -603,14 +620,14 @@ SEARCH_CATEGORIES = [
         "description": "Academic papers, research milestones, new techniques"
     },
     {
-        "name": "AI Business & Industry Impact",
-        "query": "AI business impact OR AI startup funding OR AI enterprise adoption this week",
-        "description": "Funding rounds, partnerships, enterprise deployments, market shifts"
+        "name": "Open Models & Infrastructure",
+        "query": "open source LLM release OR open weights model OR Hugging Face OR AI inference infrastructure this week",
+        "description": "Open-weight models, inference and training infrastructure, GPUs for AI"
     },
     {
-        "name": "AI Policy & Safety",
-        "query": "AI regulation OR AI safety OR AI policy OR AI ethics this week",
-        "description": "Government regulation, safety research, ethical debates"
+        "name": "AI Agents & Applied ML",
+        "query": "AI agents OR RAG OR LLM evaluation OR enterprise AI deployment engineering this week",
+        "description": "Agents, retrieval, evaluation and ML systems running in production"
     },
     {
         "name": "AI Tools & Developer Updates",
@@ -719,8 +736,9 @@ def search_news_node(state: AgentState) -> AgentState:
         selected = []
         for cat_name in [c["name"] for c in queries_to_run]:
             candidates = filtered_by_category.get(cat_name, [])
-            if candidates:
-                best = candidates[0]
+            # Only a ranked source can claim a category's slot; unranked sites wait for backfill.
+            best = next((c for c in candidates if c.get("_source_priority", 999) < 500), None)
+            if best:
                 selected.append(best)
                 print(f"  🏆 [{cat_name}] Selected: [{best.get('_source_tier', '?')}] {best.get('_source_name', '?')} - {best.get('title', '')[:50]}...")
 
@@ -903,7 +921,7 @@ Here are the top news stories from the {context_str}, with source quality tiers 
 
 {source_guidance}
 
-TASK: Create a "Weekly Digest" blog post covering EXACTLY {story_count} stories — ONE story per news item listed above, no more, no fewer. Pick stories that span DIVERSE categories where possible. Mention the category context when introducing each story (e.g., "On the policy front..." or "In model releases this week...").
+TASK: Create a "Weekly Digest" blog post covering EXACTLY {story_count} stories — ONE story per news item listed above, no more, no fewer. Pick stories that span DIVERSE categories where possible. Mention the category context when introducing each story (e.g., "In open models..." or "In model releases this week...").
 
 GROUNDING RULE — ABSOLUTE, NON-NEGOTIABLE:
 Every story MUST come from the news items list above. Do NOT invent, extrapolate, or fabricate a story, company, product, or event that is not in that list. Do NOT invent specific numbers, percentages, prices, benchmark scores, or dates that are not present in the title/snippet given — if the snippet doesn't state a figure, write about the story qualitatively instead of making one up. Every URL in "sources" MUST be copied verbatim from the "(...)" at the end of each news item line above — never construct or guess a URL.
@@ -918,7 +936,7 @@ WRITING RULES — CRITICAL, FOLLOW ALL:
    "notable achievements", "rapidly evolving landscape", "underscores the importance",
    "it is essential to consider", "the potential implications"
 5. When you catch yourself writing a generic statement, replace it with a specific fact drawn from the snippet — never a fabricated one.
-6. ONLY AI/ML topics. No economics or politics unless directly about AI.
+6. ONLY AI/ML engineering, research and product news. Write nothing about stock prices, markets, elections or politicians.
 
 WORD BUDGET: Each story section = 150-200 words MAX (excluding Key Takeaways and Why It Matters). Entire post UNDER 1200 words.
 
@@ -951,7 +969,7 @@ SOURCE REQUIREMENTS:
 - Every URL must be copied verbatim from the news items list above. Do NOT reuse the same URL twice, and do NOT introduce any URL not present in that list.
 
 OUTPUT FORMAT — return a JSON object with these exact keys:
-- "title": Specific headline naming the key topics (not generic like "AI News This Week")
+- "title": Specific headline of AT MOST 10 words naming the one or two biggest stories (not a list of every topic, not generic like "AI News This Week")
 - "summary": 2-3 sentences mentioning all covered stories with specifics
 - "content": Full markdown content with proper double-newline separation
 - "tags": Array of 3-5 AI-related tags
