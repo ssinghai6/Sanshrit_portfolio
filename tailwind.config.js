@@ -1,4 +1,7 @@
-const colors = require('tailwindcss/colors')
+const coral = {
+  50: '#fff4f1', 100: '#ffe5de', 200: '#ffcabd', 300: '#ffa58f', 400: '#ff8f73',
+  500: '#ff7a59', 600: '#e85d3c', 700: '#c2462a', 800: '#9a3822', 900: '#7a2f1f',
+}
 
 module.exports = {
   content: [
@@ -7,17 +10,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Premium Palette
-        background: '#0a0a0a', // Almost black
-        surface: '#171717',    // Dark grey
-        primary: colors.emerald,
-        secondary: colors.amber,
-        accent: colors.sky,
+        // Charcoal ground, off-white ink, one coral accent. secondary and accent
+        // point at the same coral so the page stays one-accent.
+        background: '#121417',
+        surface: '#181b1f',
+        primary: coral,
+        secondary: coral,
+        accent: coral,
       },
       fontFamily: {
-        sans: ['"Outfit"', 'sans-serif'],
-        mono: ['"Fira Code"', 'monospace'],
-        display: ['"Space Grotesk"', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        // Labels used font-mono throughout; the new look sets them in Inter.
+        mono: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Inter Tight"', '"Inter"', 'sans-serif'],
       },
       animation: {
         'blob': 'blob 7s infinite',

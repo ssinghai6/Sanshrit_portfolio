@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, ExternalLink, X, ChevronRight, Menu, Download, Database } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, X, ChevronRight, Menu, Download, Database, ShieldAlert, Activity } from 'lucide-react';
 import GraphBackground from './GraphBackground';
+import { useScrollFx, DecodeText, CountUp, RagViz } from './fx';
 import { FaFileAlt, FaNewspaper, FaGraduationCap } from 'react-icons/fa';
 import blogPosts from './data/blogPosts.json';
 import { Analytics } from '@vercel/analytics/react';
@@ -14,7 +15,17 @@ const isValidUrl = (url) => {
   }
 };
 
+const SECTIONS = ['about', 'impact', 'skills', 'experience', 'projects', 'publications', 'education', 'blog'];
+
+const IMPACT = [
+  { n: 20, s: '%', label: 'Lower freight spend from the consolidation engine' },
+  { n: 25, s: '%', label: 'More revenue per truck from the integer programming solver' },
+  { n: 10, s: 'x', label: 'Faster solver after benchmarking and redesign' },
+  { n: 90, s: '%', label: 'Recall@5 on DocBot retrieval' },
+];
+
 const Portfolio = () => {
+  useScrollFx(SECTIONS);
 
   const [selectedPost, setSelectedPost] = useState(null);
   const [showAllPosts, setShowAllPosts] = useState(false);
@@ -54,6 +65,7 @@ const Portfolio = () => {
   const NavLink = ({ href, children }) => (
     <a
       href={href}
+      data-spy
       className="text-sm font-mono text-zinc-400 hover:text-primary-400 transition-colors relative group"
       onClick={() => setMobileMenuOpen(false)}
     >
@@ -76,7 +88,7 @@ const Portfolio = () => {
   return (
     <div className="min-h-screen bg-background text-zinc-300 font-sans selection:bg-primary-500/30">
       {/* Background Component */}
-      <div className="fixed inset-0 z-0 opacity-40">
+      <div className="fixed inset-0 z-0">
         <GraphBackground />
       </div>
 
@@ -143,16 +155,29 @@ const Portfolio = () => {
         )}
       </nav>
 
+      {/* Section rail: lights up like a network as you scroll */}
+      <div className="rail hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-5" aria-label="Sections">
+        <div className="absolute left-[5px] top-1.5 bottom-1.5 w-0.5 bg-zinc-800">
+          <div className="rail-fill w-full bg-primary-500" style={{ height: 0 }}></div>
+        </div>
+        {SECTIONS.map((id) => (
+          <a key={id} href={`#${id}`} data-spy className="relative block w-3 h-3 rounded-full bg-background border-2 border-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">
+            <span className="absolute right-6 top-1/2 -translate-y-1/2 text-xs text-zinc-400 whitespace-nowrap capitalize">{id}</span>
+          </a>
+        ))}
+      </div>
+
       {/* Main Content */}
       <main className="container mx-auto px-6 pt-32 pb-20 relative z-10">
 
         {/* Hero Section */}
         <section id="about" className="mb-32 pt-20 min-h-[60svh] flex flex-col justify-center animate-fade-in">
           <div className="flex flex-wrap gap-2 mb-6">
-            <div className="inline-block px-3 py-1 text-xs font-mono text-primary-400 bg-primary-500/10 border border-primary-500/20 rounded-full w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono text-primary-400 bg-primary-500/10 border border-primary-500/20 rounded-full w-fit">
+              <span className="ping-soft h-1.5 w-1.5 rounded-full bg-primary-500"></span>
               Available for Opportunities
             </div>
-            <div className="inline-block px-3 py-1 text-xs font-mono text-secondary-400 bg-secondary-500/10 border border-secondary-500/20 rounded-full w-fit">
+            <div className="inline-block px-3 py-1 text-xs font-mono text-zinc-400 bg-white/5 border border-white/10 rounded-full w-fit">
               H1B (Transfer Eligible)
             </div>
             <div className="inline-block px-3 py-1 text-xs font-mono text-zinc-400 bg-white/5 border border-white/10 rounded-full w-fit">
@@ -161,11 +186,10 @@ const Portfolio = () => {
           </div>
 
           <h1 className="text-6xl md:text-8xl font-bold text-white mb-6 font-display tracking-tight leading-tight">
-            Sanshrit <br />
-            <span className="text-gradient">Singhai</span>
+            <DecodeText text="Sanshrit Singhai" />
           </h1>
           <h2 className="text-2xl md:text-3xl text-zinc-400 font-light mb-8 max-w-2xl">
-            <span className="text-secondary-400">AI/ML Engineer</span> &amp; <span className="text-primary-400">Forward Deployed Engineer</span>. I take LLM and agent systems from a real business problem to production, and I own the result.
+            <span className="text-primary-400">AI/ML Engineer &amp; Forward Deployed Engineer.</span> I take LLM and agent systems from a real business problem to production, and I own the result.
           </h2>
           <p className="max-w-2xl text-lg text-zinc-400 leading-relaxed mb-4">
             I'm the founder of <span className="text-white font-medium">DocBot</span>, an AI analyst that answers questions across a company's documents and live databases. Before that, I spent three years at <span className="text-white font-medium">Enru Logistics</span> shipping GenAI and optimization systems that cut freight spend 20% and lifted revenue per truck 25%.
@@ -182,18 +206,39 @@ const Portfolio = () => {
               Contact Me
             </button>
           </div>
+          <div className="mt-16 flex items-center gap-3 text-sm text-zinc-500">
+            <span className="drip block w-px h-11 bg-gradient-to-b from-primary-500 to-transparent"></span>
+            Scroll to run the forward pass
+          </div>
+        </section>
+
+        {/* Impact */}
+        <section id="impact" className="mb-32 scroll-mt-24">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
+            Impact in Production
+            <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {IMPACT.map(({ n, s: suffix, label }) => (
+              <div key={label} className="rv glass-panel p-7 rounded-2xl">
+                <div className="text-5xl md:text-6xl font-display font-semibold text-primary-500 mb-3 leading-none">
+                  <CountUp to={n} suffix={suffix} />
+                </div>
+                <p className="text-zinc-400 text-sm">{label}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Skills */}
         <section id="skills" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-8">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-8">
             Technical Arsenal
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-32 bg-primary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-primary-500/20 transition duration-700"></div>
+            <div className="rv glass-panel p-8 rounded-2xl relative overflow-hidden group">
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-primary-500"></div> GenAI & Agents
               </h4>
@@ -206,8 +251,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-32 bg-secondary-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-secondary-500/20 transition duration-700"></div>
+            <div className="rv glass-panel p-8 rounded-2xl relative overflow-hidden group">
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-secondary-500"></div> Integrations & Cloud
               </h4>
@@ -220,8 +264,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-8 rounded-2xl relative overflow-hidden group md:col-span-2">
-              <div className="absolute top-0 right-0 p-32 bg-accent-500/10 blur-[100px] rounded-full -mr-16 -mt-16 group-hover:bg-accent-500/20 transition duration-700"></div>
+            <div className="rv glass-panel p-8 rounded-2xl relative overflow-hidden group md:col-span-2">
               <h4 className="text-2xl text-white mb-6 relative flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-accent-500"></div> ML & Optimization
               </h4>
@@ -238,19 +281,22 @@ const Portfolio = () => {
 
         {/* Experience Section */}
         <section id="experience" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-12">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
             Professional Experience
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
-          <div className="space-y-12 border-l border-zinc-800 ml-4 md:ml-0 md:border-none">
+          <div id="tl" className="relative space-y-12 ml-2">
+            <div className="absolute left-0 top-2 bottom-2 w-0.5 bg-zinc-800 rounded" aria-hidden="true">
+              <div className="tl-fill w-full bg-primary-500 rounded" style={{ height: 0 }}></div>
+            </div>
             {/* ENRU */}
-            <div className="relative pl-8 md:pl-0 group">
+            <div className="rv relative pl-8 md:pl-10 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
                   <span className="font-mono text-sm text-zinc-500 block mb-1">Jun 2023 - Jun 2026</span>
                   <span className="text-xs text-zinc-600 font-mono">Atlanta, GA</span>
-                  <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-primary-500 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
+                  <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
                   <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-1">
@@ -276,12 +322,12 @@ const Portfolio = () => {
             </div>
 
             {/* Georgia Tech */}
-            <div className="relative pl-8 md:pl-0 group">
+            <div className="rv relative pl-8 md:pl-10 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
                   <span className="font-mono text-sm text-zinc-500 block mb-1">Aug 2022 - May 2023</span>
                   <span className="text-xs text-zinc-600 font-mono">Atlanta, GA</span>
-                  <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-secondary-500 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
+                  <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
                   <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
@@ -297,12 +343,12 @@ const Portfolio = () => {
             </div>
 
             {/* Itasca */}
-            <div className="relative pl-8 md:pl-0 group">
+            <div className="rv relative pl-8 md:pl-10 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
                   <span className="font-mono text-sm text-zinc-500 block mb-1">May 2022 - Aug 2022</span>
                   <span className="text-xs text-zinc-600 font-mono">Minneapolis, MN</span>
-                  <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-zinc-600 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
+                  <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
                   <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
@@ -317,12 +363,12 @@ const Portfolio = () => {
             </div>
 
             {/* Shiv Nadar */}
-            <div className="relative pl-8 md:pl-0 group">
+            <div className="rv relative pl-8 md:pl-10 group">
               <div className="md:grid md:grid-cols-4 md:gap-8">
                 <div className="mb-4 md:mb-0">
                   <span className="font-mono text-sm text-zinc-500 block mb-1">Jan 2020 - May 2021</span>
                   <span className="text-xs text-zinc-600 font-mono">India</span>
-                  <div className="mt-1 md:hidden h-2 w-2 rounded-full bg-zinc-600 absolute -left-[5px] top-1.5 ring-4 ring-background"></div>
+                  <div className="tl-node h-3 w-3 rounded-full bg-zinc-700 absolute -left-[5px] top-1.5 ring-4 ring-background" aria-hidden="true"></div>
                 </div>
                 <div className="md:col-span-3">
                   <h4 className="text-xl text-white font-medium flex items-center gap-2 mb-2">
@@ -341,14 +387,14 @@ const Portfolio = () => {
 
         {/* Featured Projects */}
         <section id="projects" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-12">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
             Select Projects
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* PROJ 1 */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
+            <div className="rv glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-primary-500/10 rounded-lg text-primary-400">
                   <FaFileAlt size={24} />
@@ -358,6 +404,7 @@ const Portfolio = () => {
                   <a href="https://docbot.space" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-primary-400 transition-colors"><ExternalLink size={20} /></a>
                 </div>
               </div>
+              <RagViz className="w-full h-36 mb-6 rounded-xl bg-black/20 border border-white/5" />
               <h4 className="text-xl font-bold text-white mb-1 group-hover:text-primary-400 transition-colors">DocBot: AI Analyst for Documents & Live Databases</h4>
               <p className="text-xs text-zinc-500 font-mono mb-4">Founder & Solo Engineer · 2026 - Present · docbot.space</p>
               <p className="text-sm text-zinc-400 mb-4">Companies keep their numbers in databases and their context in PDFs, and nobody can ask both at once. I started DocBot to fix that: one question, one answer drawn from both, every source cited, and a flag whenever the numbers disagree.</p>
@@ -381,11 +428,10 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 2 */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-secondary-500/30 transition duration-300 group flex flex-col">
+            <div className="rv glass-panel p-8 rounded-2xl hover:border-secondary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-secondary-500/10 rounded-lg text-secondary-400">
-                  <GraphBackground className="w-6 h-6" />
-                  <span className="font-bold">Fraud</span>
+                  <ShieldAlert size={24} />
                 </div>
                 <div className="flex gap-4">
                   <a href="https://github.com/ssinghai6/Fraud_transactions" className="text-zinc-400 hover:text-secondary-400 transition-colors"><Github size={20} /></a>
@@ -407,10 +453,10 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 3 - ML Stress Field */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-accent-500/30 transition duration-300 group flex flex-col">
+            <div className="rv glass-panel p-8 rounded-2xl hover:border-accent-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-accent-500/10 rounded-lg text-accent-400">
-                  <GraphBackground className="w-6 h-6" />
+                  <Activity size={24} />
                 </div>
                 <div className="flex gap-4">
                   <a href="https://github.com/ssinghai6/Intelligent-Tunneling-Machine-Learning-based-Prediction-" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-accent-400 transition-colors"><Github size={20} /></a>
@@ -430,7 +476,7 @@ const Portfolio = () => {
             </div>
 
             {/* PROJ 4 - DVA */}
-            <div className="glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
+            <div className="rv glass-panel p-8 rounded-2xl hover:border-primary-500/30 transition duration-300 group flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-primary-500/10 rounded-lg text-primary-400">
                   <Database size={24} />
@@ -457,12 +503,12 @@ const Portfolio = () => {
 
         {/* Publications */}
         <section id="publications" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-12">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
             Publications
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
           <div className="space-y-6">
-            <div className="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="rv glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
               <div className="flex justify-between items-start gap-4">
                 <div>
                   <h4 className="text-lg text-white font-medium group-hover:text-primary-400 transition-colors">
@@ -474,7 +520,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="rv glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
               <div className="flex justify-between items-start gap-4">
                 <div>
                   <h4 className="text-lg text-white font-medium group-hover:text-primary-400 transition-colors">
@@ -486,7 +532,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="rv glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
               <div className="flex justify-between items-start gap-4">
                 <div>
                   <h4 className="text-lg text-white font-medium group-hover:text-primary-400 transition-colors">
@@ -498,7 +544,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="rv glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
               <div className="flex justify-between items-start gap-4">
                 <div>
                   <h4 className="text-lg text-white font-medium group-hover:text-primary-400 transition-colors">
@@ -510,7 +556,7 @@ const Portfolio = () => {
               </div>
             </div>
 
-            <div className="glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
+            <div className="rv glass-panel p-6 rounded-xl hover:bg-white/5 transition-colors group">
               <div className="flex justify-between items-start gap-4">
                 <div>
                   <h4 className="text-lg text-white font-medium group-hover:text-primary-400 transition-colors">
@@ -526,13 +572,13 @@ const Portfolio = () => {
 
         {/* Education Section (New) */}
         <section id="education" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-12">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
             Education
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="glass-panel p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
+            <div className="rv glass-panel p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
               <div className="flex justify-between items-start mb-4">
                 <h4 className="text-xl font-bold text-white"><a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors">Georgia Institute of Technology</a></h4>
                 <FaGraduationCap className="text-secondary-400" size={24} />
@@ -549,7 +595,7 @@ const Portfolio = () => {
               </p>
             </div>
 
-            <div className="glass-panel p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
+            <div className="rv glass-panel p-8 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
               <div className="flex justify-between items-start mb-4">
                 <h4 className="text-xl font-bold text-white"><a href="https://snu.edu.in/" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">Shiv Nadar University</a></h4>
                 <FaGraduationCap className="text-zinc-600" size={24} />
@@ -570,7 +616,7 @@ const Portfolio = () => {
 
         {/* Blog Section */}
         <section id="blog" className="mb-32 scroll-mt-24">
-          <h3 className="flex items-center text-primary-400 font-mono text-lg mb-12">
+          <h3 className="rv flex items-center text-white font-display font-semibold text-3xl md:text-4xl mb-12">
             Latest Insights
             <span className="h-px bg-zinc-800 flex-grow ml-4"></span>
           </h3>
@@ -587,7 +633,7 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {blogPosts.slice(0, 2).map((post, idx) => (
-              <div key={post.id} className="glass-panel p-0 rounded-2xl overflow-hidden group hover:scale-[1.02] transition duration-500">
+              <div key={post.id} className="rv glass-panel p-0 rounded-2xl overflow-hidden group hover:scale-[1.02] transition duration-500">
                 <div className={`h-2 w-full ${idx % 2 === 0 ? 'bg-primary-500' : 'bg-secondary-500'}`}></div>
                 <div className="p-8">
                   <div className="flex justify-between items-start mb-4">
@@ -908,7 +954,7 @@ const Portfolio = () => {
                   <p className="text-zinc-400">Details sent to singhai.sanshrit@live.com</p>
                   <button
                     onClick={() => { setShowContactModal(false); setFormStatus({ submitting: false, succeeded: false, error: null }); }}
-                    className="mt-6 px-6 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
+                    className="mt-6 px-6 py-2 bg-primary-500 text-zinc-950 rounded-lg hover:bg-primary-400 transition-colors"
                   >
                     Close
                   </button>

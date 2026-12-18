@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -25,16 +25,119 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-xl;
+    @apply relative bg-surface/80 backdrop-blur-xl border border-white/[0.07] shadow-xl;
+  }
+
+  /* Coral spotlight that follows the cursor (position set in fx.js). */
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 89, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .glass-panel:hover::before {
+    opacity: 1;
   }
 
   .glass-nav {
     @apply bg-background/80 backdrop-blur-md border-b border-white/5;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-100 via-secondary-100 to-accent-100 inline-block pb-2 pr-4;
-    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.5));
+}
+
+/* Reveal on scroll. Hidden only once fx.js has run, so content shows without JS. */
+.fx .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Experience timeline: coral line fills as you scroll, nodes light up. */
+.tl-fill {
+  box-shadow: 0 0 12px #ff7a59;
+}
+
+.tl-node {
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.tl-node.lit {
+  background-color: #ff7a59;
+  box-shadow: 0 0 0 5px rgba(255, 122, 89, 0.15);
+}
+
+/* Section rail on the right. */
+.rail a {
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.rail a.past {
+  background-color: #ff7a59;
+  border-color: #ff7a59;
+}
+
+.rail a span {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.rail a:hover span,
+.rail a.on span {
+  opacity: 1;
+}
+
+.rail-fill {
+  transition: height 0.3s;
+  box-shadow: 0 0 10px #ff7a59;
+}
+
+a[data-spy].on {
+  color: #ecebe8;
+}
+
+@keyframes ping-soft {
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 89, 0.6); }
+  80%, 100% { box-shadow: 0 0 0 8px rgba(255, 122, 89, 0); }
+}
+
+.ping-soft {
+  animation: ping-soft 2s infinite;
+}
+
+@keyframes drip {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.drip {
+  animation: drip 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fx .rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
 

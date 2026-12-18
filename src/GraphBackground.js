@@ -1,107 +1,131 @@
-// src/components/GraphBackground.js
+// Full-page neural network background. Scrolling runs a "forward pass" layer by
+// layer, and neurons near the cursor fire.
 import React, { useEffect, useRef } from 'react';
+
+const ACC = '255,122,89';
+const INK = '236,235,232';
+const SIZES = [6, 10, 12, 12, 10, 6, 3];
 
 const GraphBackground = () => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    const cv = canvasRef.current;
+    const ctx = cv.getContext('2d');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    let W = 0, H = 0, L = [], pulses = [], mx = -999, my = -999, next = 0, raf;
 
-    // Set canvas size to window size
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    const build = () => {
+      const d = window.devicePixelRatio || 1;
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * d; cv.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      const x0 = W < 900 ? W * 0.08 : W * 0.42, x1 = W * 0.95;
+      L = SIZES.map((n, li) => Array.from({ length: n }, (_, k) => ({
+        x: x0 + (x1 - x0) * li / (SIZES.length - 1),
+        by: H * 0.12 + H * 0.76 * (k + 0.5) / n,
+        y: 0, z: 0.4 + li * 0.1, a: 0, ph: Math.random() * 6.28,
+      })));
+      pulses = [];
     };
 
-    // Initial resize
-    resizeCanvas();
+    const frame = (ms) => {
+      const t = ms / 1000;
+      const max = document.documentElement.scrollHeight - H;
+      const prog = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const front = prog * (L.length - 1) + 0.6; // layers behind the wavefront are "on"
+      ctx.clearRect(0, 0, W, H);
+      L.forEach((l) => l.forEach((n) => { n.y = n.by - window.scrollY * 0.04 * n.z + Math.sin(t * 0.6 + n.ph) * 4; }));
 
-    // Add resize listener
-    window.addEventListener('resize', resizeCanvas);
-
-    // Particle class
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = Math.random() * 0.5 - 0.25; // Reduced speed
-        this.vy = Math.random() * 0.5 - 0.25; // Reduced speed
-        this.radius = 2.5; // Smaller particles
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
-        if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
-      }
-
-      draw() {
+      ctx.lineWidth = 1;
+      L.slice(0, -1).forEach((layer, l) => {
+        const nextLayer = L[l + 1];
+        ctx.strokeStyle = l < front ? `rgba(${ACC},.07)` : `rgba(${INK},.045)`;
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(74, 222, 128, 2.0)'; // Olive green color with transparency
-        ctx.fill();
-        ctx.closePath();
+        layer.forEach((a) => nextLayer.forEach((b) => { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }));
+        ctx.stroke();
+      });
+
+      if (t > next) {
+        next = t + 0.22 - prog * 0.12;
+        const li = Math.min(L.length - 2, Math.floor(Math.random() * Math.max(1, Math.ceil(front))));
+        const a = pick(L[li]);
+        a.a = Math.max(a.a, 0.8);
+        pulses.push({ l: li, a, b: pick(L[li + 1]), p: 0 });
       }
-    }
-
-    // Create particles
-    const particles = Array.from({ length: 30 }, () => new Particle());
-
-    // Animation loop
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Update and draw particles
-      particles.forEach(particle => {
-        particle.update();
-        particle.draw();
-      });
-
-      // Draw connections
-      particles.forEach((p1, i) => {
-        particles.slice(i + 1).forEach(p2 => {
-          const distance = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-          if (distance < 150) { // Increased connection distance
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(74, 222, 128, ${0.15 - distance / 1500})`; // More subtle connections
-            ctx.lineWidth = 2; // Thinner lines
-            ctx.stroke();
+      pulses = pulses.filter((q) => {
+        q.p += 0.02 + prog * 0.015;
+        const x = q.a.x + (q.b.x - q.a.x) * q.p, y = q.a.y + (q.b.y - q.a.y) * q.p;
+        const k = Math.max(0, q.p - 0.25);
+        const tx = q.a.x + (q.b.x - q.a.x) * k, ty = q.a.y + (q.b.y - q.a.y) * k;
+        const g = ctx.createLinearGradient(tx, ty, x, y);
+        g.addColorStop(0, `rgba(${ACC},0)`); g.addColorStop(1, `rgba(${ACC},.8)`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+        if (q.p >= 1) {
+          q.b.a = 1;
+          if (q.l + 2 < L.length && q.l + 1 < front + 0.5 && Math.random() < 0.9) {
+            pulses.push({ l: q.l + 1, a: q.b, b: pick(L[q.l + 2]), p: 0 });
           }
-        });
+          return false;
+        }
+        return true;
       });
 
-      animationFrameId = requestAnimationFrame(animate);
+      ctx.lineWidth = 1;
+      L.flat().forEach((n) => {
+        const d = Math.hypot(n.x - mx, n.y - my);
+        if (d < 170) {
+          n.a = Math.max(n.a, 1 - d / 170);
+          ctx.strokeStyle = `rgba(${ACC},${0.5 * (1 - d / 170)})`;
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mx, my); ctx.stroke();
+        }
+      });
+
+      L.forEach((l, li) => l.forEach((n) => {
+        n.a *= 0.955;
+        const r = 3.5 + li * 0.35;
+        ctx.fillStyle = '#1b1e23';
+        ctx.strokeStyle = li < front ? `rgba(${ACC},.35)` : `rgba(${INK},.22)`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill(); ctx.stroke();
+        if (n.a > 0.03) {
+          ctx.fillStyle = `rgba(${ACC},${n.a})`;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(${ACC},${n.a * 0.15})`;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r * 3.2, 0, 7); ctx.fill();
+        }
+      }));
+
+      // Fade the left side so text stays readable.
+      const g = ctx.createLinearGradient(0, 0, W * 0.62, 0);
+      g.addColorStop(0, 'rgba(18,20,23,.9)'); g.addColorStop(1, 'rgba(18,20,23,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      if (!still) raf = requestAnimationFrame(frame);
     };
 
-    animate();
-
-    // Cleanup
+    const move = (e) => { mx = e.clientX; my = e.clientY; };
+    const leave = () => { mx = -999; my = -999; };
+    const resize = () => { build(); if (still) raf = requestAnimationFrame(frame); };
+    build();
+    raf = requestAnimationFrame(frame);
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', leave);
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: 1,
-        opacity: 0.4, // Reduced opacity
-        backgroundColor: 'transparent',
-        pointerEvents: 'none'
-      }}
+      aria-hidden="true"
+      style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
     />
   );
 };
