@@ -27,6 +27,7 @@ jobs:
           pip install -r agent/requirements.txt
 
       - name: Run AI News Agent
+        id: agent
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,21 +36,14 @@ jobs:
           python agent/news_agent.py
 
       # Auto-publish: no manual APPROVE needed. approve_post.yml still works as a manual fallback.
-      - name: Find the digest issue
-        id: issue
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          num=$(gh issue list --repo "${{ github.repository }}" --label ai-news-pending --state open --limit 1 --json number -q '.[0].number')
-          if [ -z "$num" ]; then echo "No pending digest issue found"; exit 1; fi
-          echo "number=$num" >> "$GITHUB_OUTPUT"
-
       - name: Publish post
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
+          ISSUE_NUMBER: ${{ steps.agent.outputs.issue_number }}
         run: |
+          # Publish only the issue this run created; never guess from the open-issue list.
+          if [ -z "$ISSUE_NUMBER" ]; then echo "Agent did not report an issue number"; exit 1; fi
           python agent/publish_agent.py
 
       - name: Commit and push

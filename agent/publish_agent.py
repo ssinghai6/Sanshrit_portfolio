@@ -185,7 +185,12 @@ def main():
         print("📋 Extracting post data...")
         post_data = extract_post_data(issue["body"])
         print(f"   Title: {post_data.get('title')}")
-        
+
+        # Refuse placeholder or broken posts (e.g. a "Test" issue) instead of publishing them.
+        words = len((post_data.get("content") or "").split())
+        if words < 200 or not post_data.get("sources"):
+            raise ValueError(f"Post looks incomplete ({words} words, {len(post_data.get('sources') or [])} sources); not publishing.")
+
         # 3. Update blog data
         print("📝 Updating blogPosts.json...")
         entry = update_blog_data(post_data)

@@ -1123,6 +1123,12 @@ Or comment `APPROVE` directly on this issue.
             issue_data = response.json()
             state["issue_url"] = issue_data["html_url"]
             print(f"✅ Issue created: {state['issue_url']}")
+            # Hand the exact issue number to the workflow's publish step. Looking up
+            # "newest open issue" instead raced GitHub's index and published an old one.
+            out = os.getenv("GITHUB_OUTPUT")
+            if out:
+                with open(out, "a") as f:
+                    f.write(f"issue_number={issue_data['number']}\n")
         else:
             state["error"] = f"Failed to create issue: {response.status_code} - {response.text}"
             print(f"❌ {state['error']}")
